@@ -6,3 +6,13 @@ __pycache__/
 .ipynb_checkpoints/
 *.tar
 *.zip
+models/
+*.pt
+runs/
+*.tar
+*.zip
+annotation_test/
+entrainement_ocr/
+entrainement_yolo/
+rapport/resultats/pipeline/
+rapport/resultats/detection_test/erreurs/

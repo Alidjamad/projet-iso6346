@@ -1,0 +1,89 @@
+==============================================================
+ PROJET ISO 6346 - ANNOTATION DU TEXTE DES NUMEROS (jeu de test)
+==============================================================
+
+BUT : ecrire le vrai numero de chacune des 359 images de numeros
+de conteneurs. Ce sera la "correction" qui permettra de mesurer
+notre OCR. Duree : 30 a 45 minutes.
+
+
+--------------------------------------------------------------
+ 1. INSTALLATION (une seule fois)
+--------------------------------------------------------------
+
+- Installer Python 3.10 ou plus : https://www.python.org/downloads/
+  (cocher "Add Python to PATH" pendant l'installation)
+
+- Decompresser annotation_test.zip, puis ouvrir PowerShell dans
+  le dossier annotation_test (clic droit dans le dossier >
+  "Ouvrir dans le terminal"), et taper :
+
+    pip install gradio opencv-python
+
+
+--------------------------------------------------------------
+ 2. LANCER L'OUTIL
+--------------------------------------------------------------
+
+    python app/annoter.py
+
+Attendre le message "Running on local URL: http://127.0.0.1:7861"
+puis ouvrir cette adresse dans le navigateur.
+Laisser le terminal ouvert pendant tout le travail.
+
+
+--------------------------------------------------------------
+ 3. POUR CHAQUE IMAGE
+--------------------------------------------------------------
+
+1. Lire le numero sur l'image.
+2. Le taper dans la case (majuscules ou minuscules, espaces acceptes).
+3. Appuyer sur Entree.
+
+  Enregistre       -> c'est bon, l'image suivante s'affiche.
+  Cle invalide     -> faute de frappe probable : relire l'image et corriger.
+                      Si vous etes SURE de ce que vous voyez,
+                      appuyer une 2e fois sur Entree pour confirmer.
+  Format incorrect -> il faut 11 caracteres : 4 lettres puis 7 chiffres.
+
+
+--------------------------------------------------------------
+ 4. COMMENT LIRE
+--------------------------------------------------------------
+
+- Horizontal : de gauche a droite.
+      CSQU 305438 3          -> CSQU3054383
+- Sur deux lignes : ligne du haut puis ligne du bas.
+      MSCU / 013715 5        -> MSCU0137155
+- Vertical : de haut en bas ; s'il y a 2 colonnes, celle de gauche d'abord.
+      T C K U 4 3 8 6 0 7 9  -> TCKU4386079
+- Le dernier chiffre est souvent dans un petit cadre : c'est la cle,
+  la taper normalement (ne pas taper le cadre).
+- Ne taper QUE le numero : pas le code type (22G1, 45G1),
+  pas les poids, pas le logo.
+
+
+--------------------------------------------------------------
+ 5. BOUTON "ILLISIBLE"
+--------------------------------------------------------------
+
+A utiliser quand meme un humain ne peut pas lire le numero avec
+certitude : numero coupe, cache, trop flou, ou image qui ne montre
+pas un numero. Ne JAMAIS inventer un caractere : au moindre doute
+sur un caractere, cliquer "Illisible".
+
+"Precedent" permet de revenir corriger une erreur.
+
+
+--------------------------------------------------------------
+ 6. PAUSE ET FIN
+--------------------------------------------------------------
+
+Tout est enregistre apres chaque image. On peut arreter
+(Ctrl + C dans le terminal) et reprendre plus tard : l'outil
+repart a la premiere image non annotee.
+
+QUAND LE COMPTEUR AFFICHE 359/359 :
+renvoyer UNIQUEMENT ce fichier :
+
+    annotations/verite_test.csv

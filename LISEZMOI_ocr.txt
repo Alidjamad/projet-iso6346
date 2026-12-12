@@ -1,0 +1,52 @@
+==============================================================
+ ENTRAINER L'OCR (CRNN) SUR LE PC GAMER - GUIDE
+==============================================================
+
+Le dossier entrainement_ocr contient :
+    src\                  le code (ne rien changer)
+    data\ocr_synth\       20 000 images synthétiques + labels.csv
+    data\ocr_crops\test\  les vraies découpes de test
+    annotations\          verite_test.csv (le vrai texte du test)
+
+
+1. OUVRIR ANACONDA PROMPT ET ACTIVER L'ENVIRONNEMENT "yolo"
+--------------------------------------------------------------
+(celui créé pour YOLO : il a déjà PyTorch avec le GPU)
+
+    conda activate yolo
+
+Si l'environnement yolo n'existe pas encore :
+    conda create -n yolo --clone tf210 -y
+    conda activate yolo
+    pip install ultralytics pyyaml
+
+
+2. ALLER DANS LE DOSSIER
+--------------------------------------------------------------
+    cd C:\chemin\vers\entrainement_ocr
+
+(clic droit sur le dossier > "Copier en tant que chemin d'accès")
+
+
+3. ESSAI RAPIDE (2 époques, quelques minutes)
+--------------------------------------------------------------
+    python src/entrainer_ocr.py --epochs 2
+
+La première ligne doit afficher : Appareil : CUDA
+(si elle affiche CPU, le GPU n'est pas utilisé : prévenir Ali)
+
+
+4. VRAI ENTRAINEMENT
+--------------------------------------------------------------
+    python src/entrainer_ocr.py --epochs 30
+
+Une ligne par époque, avec le score "TEST RÉEL" sur les vraies découpes.
+Ne pas lancer en même temps que l'entraînement YOLO (même carte graphique) :
+attendre que YOLO soit terminé, ou le faire avant.
+
+
+5. RENVOYER A ALI
+--------------------------------------------------------------
+- models\ocr_crnn.pt              (le modèle entraîné, petit fichier)
+- rapport\historique_ocr.csv      (les scores à chaque époque)
+- une capture des dernières lignes affichées dans la fenêtre

@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 COULEURS = ["red", "lime", "cyan", "yellow", "magenta", "orange"]
-
+                                                                                                                                                     
 
 def lire_classes(dossier: Path) -> list[str]:
     with open(dossier / "data.yaml", encoding="utf-8") as f:

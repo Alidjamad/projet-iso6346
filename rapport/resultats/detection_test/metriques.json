@@ -1,0 +1,59 @@
+{
+  "global": {
+    "precision": 0.9221601554084486,
+    "rappel": 0.8331654495089398,
+    "mAP50": 0.9107122858900957,
+    "mAP50-95": 0.5961125746070102
+  },
+  "par_classe": {
+    "container-number": {
+      "precision": 0.9231180636826591,
+      "rappel": 0.9390581717451524,
+      "mAP50": 0.9437921791757777,
+      "mAP50-95": 0.6655153984195893
+    },
+    "iso-type": {
+      "precision": 0.921202247134238,
+      "rappel": 0.7272727272727273,
+      "mAP50": 0.8776323926044136,
+      "mAP50-95": 0.5267097507944312
+    }
+  },
+  "vitesse_ms_par_image": {
+    "preprocess": 1.514886740329726,
+    "inference": 226.92716049723697,
+    "loss": 0.00018038673959341214,
+    "postprocess": 1.6897323204424417
+  },
+  "analyse_erreurs": {
+    "seuil_confiance": 0.25,
+    "numeros_reels": 361,
+    "numeros_trouves": 339,
+    "numeros_rates": 22,
+    "fausses_detections": 42,
+    "taux_detection": 0.9390581717451524,
+    "images_avec_numero_rate": [
+      "ocr_1-122856001-OCR-AH-A01_jpg.rf.2d7b1ee43ef832febe1a5b595eab5e90.jpg",
+      "ocr_1-154104001-OCR-AH-A01_jpg.rf.bbd92aa167fc9f64594d1a516589d538.jpg",
+      "ocr_1-154340001-OCR-AH-A01_jpg.rf.b766df14b30a0269f04ef258caa7fc81.jpg",
+      "ocr_20220223_211614_jpg.rf.e70655760fa0e45da3f98b40c88bc81e.jpg",
+      "ocr_20220223_211848_jpg.rf.3e5bb18d63319e44bb06ff5f76ba2921.jpg",
+      "ocr_20220223_212036_jpg.rf.632a138fbba70006988023e48b7c75f7.jpg",
+      "ocr_20220223_213510_jpg.rf.fcdbeeba75ebe0dd720bdd21369f7a77.jpg",
+      "ocr_20220223_213745_jpg.rf.9bc912dd43957d380ba23d858618de2f.jpg",
+      "ocr_20220223_213804_jpg.rf.5dd613f33dad6ebaa8fa43ad03009894.jpg",
+      "ocr_CAM_LS_01_2025_05_16_02_37_17_560_0_12-5_1-5_1-8_jpg.rf.5a14bac2fc1ae9ce861a28cf90c4dfb6.jpg",
+      "ocr_CAM_LT_01_2025_05_15_18_12_52_758_0_15_24_1_jpg.rf.f11b266b8fc550ec4e43f88ccbcc0166.jpg",
+      "ocr_CAM_LT_01_2025_05_15_18_21_44_276_0_15_24_1_jpg.rf.160e88e45daa53d477da962f9cca7db9.jpg",
+      "ocr_CAM_LT_01_2025_05_16_02_33_39_223_0_15_24_1_jpg.rf.2ff843d4668461f0c1916b162ae4b22f.jpg",
+      "ocr_CAM_OCR_RIGHT_2025_09_11_21_45_00_717_jpg.rf.c072bcb500681d46d1a6fbcd4fbee453.jpg",
+      "ocr_CAM_WS_01_2025_05_15_17_27_00_597_0_5_1-5_1-1_jpg.rf.e008eb4f36f0c705d828a6d335c6544b.jpg",
+      "ocr_CAM_WS_01_2025_05_15_19_12_16_532_0_5_1-5_1-1_jpg.rf.20be688a8c3eb38725e09ab42c610ef6.jpg",
+      "ocr_Container-250_jpg.rf.94431618dccd23dc93a147480989e9b6.jpg",
+      "ocr_Container-267_jpg.rf.caac4a4792648dacae1ac36deec8985e.jpg",
+      "ocr_IMG_20220224_003635_jpg.rf.f812fa756db8150001b83c6f20df9a40.jpg",
+      "ocr_IMG_20220224_003814_jpg.rf.84910540f0e29f7e2bbb84393ebdec40.jpg",
+      "ocr_IMG_20220224_004104_jpg.rf.2b7609d21ecb62487511dce07a7330f4.jpg"
+    ]
+  }
+}
