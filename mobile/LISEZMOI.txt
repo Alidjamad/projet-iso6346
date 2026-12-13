@@ -1,0 +1,9 @@
+APP MOBILE "Scan Conteneurs" (Flutter)
+
+lib/main.dart     : les écrans (accueil, résultat, saisie agent, historique, réglages)
+lib/iso6346.dart  : le calcul de la clé dans le téléphone (pour la saisie de l'agent)
+
+L'APK est fabriqué automatiquement par GitHub (onglet Actions) :
+voir .github/workflows/apk.yml à la racine du dépôt.
+
+Le serveur à lancer sur le PC :  python src/serveur.py
