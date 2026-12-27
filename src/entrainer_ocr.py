@@ -3,7 +3,8 @@ Entraîne notre OCR (CRNN) sur les données synthétiques, et plus tard sur les 
 
 Usage (depuis la racine du projet) :
     python src/entrainer_ocr.py                                  # synthétique seul
-    python src/entrainer_ocr.py --reel annotations/etiquettes_train.csv   # + réel (plus tard)
+    python src/entrainer_ocr.py --reel annotations/etiquettes_train.csv   # + réel
+    python src/entrainer_ocr.py --reel annotations/etiquettes_train.csv annotations/etiquettes_valid.csv
     python src/entrainer_ocr.py --epochs 30
 
 Fonctionne sur CPU (plus lent) ou GPU (automatique).
@@ -94,24 +95,31 @@ def evaluer(model, chargeur, device):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--synth", default=str(RACINE / "data" / "ocr_synth"))
-    p.add_argument("--reel", default="", help="CSV d'étiquettes réelles (ex : annotations/etiquettes_train.csv)")
+    p.add_argument("--reel", nargs="*", default=[],
+                   help="un ou plusieurs CSV d'étiquettes réelles (ex : annotations/etiquettes_train.csv annotations/etiquettes_valid.csv)")
     p.add_argument("--crops", default=str(RACINE / "data" / "ocr_crops"))
     p.add_argument("--test", default=str(RACINE / "annotations" / "verite_test.csv"))
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--depart", default=None,
+                   help="poids de départ (ex : models/ocr_crnn.pt) pour continuer un modèle déjà entraîné")
+    p.add_argument("--lr", type=float, default=1e-3, help="taux d'apprentissage maximal")
+    p.add_argument("--sortie", default=str(RACINE / "models" / "ocr_crnn.pt"))
     args = p.parse_args()
 
     random.seed(0)
     torch.manual_seed(0)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Appareil : {device.upper()}")
+    print(f"Appareil : {device.upper()}", flush=True)
 
     # Données d'entraînement : synthétique (+ réel si fourni)
     exemples = charger(Path(args.synth) / "labels.csv", args.synth)
     print(f"Synthétique : {len(exemples)} images")
     if args.reel:
-        reels = charger(args.reel, args.crops)
+        reels = []
+        for chemin in args.reel:
+            reels += charger(chemin, args.crops)
         print(f"Réel : {len(reels)} découpes (répétées 3 fois pour peser davantage)")
         exemples += reels * 3
     random.shuffle(exemples)
@@ -132,17 +140,22 @@ def main():
     dl_test = DataLoader(Decoupes(test, False), **opt) if test else None
 
     model = CRNN().to(device)
-    optim = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.OneCycleLR(optim, max_lr=1e-3, epochs=args.epochs,
+    if args.depart:
+        model.load_state_dict(torch.load(args.depart, map_location=device))
+        print(f"Départ depuis : {args.depart}", flush=True)
+    optim = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(optim, max_lr=args.lr, epochs=args.epochs,
                                                 steps_per_epoch=len(dl_train))
     ctc = nn.CTCLoss(blank=0, zero_infinity=True)
-    sortie = RACINE / "models" / "ocr_crnn.pt"
+    sortie = Path(args.sortie)
     sortie.parent.mkdir(exist_ok=True)
     meilleur, historique = -1, []
 
     for ep in range(1, args.epochs + 1):
         t0, total = time.time(), 0.0
-        for x, y, longueurs, _ in dl_train:
+        for k, (x, y, longueurs, _) in enumerate(dl_train, 1):
+            if k % 50 == 0:
+                print(f"   époque {ep} : lot {k}/{len(dl_train)} · {time.time() - t0:.0f} s", flush=True)
             x, y = x.to(device), y.to(device)
             logp = model(x).log_softmax(-1).permute(1, 0, 2)          # (T, B, C)
             t_len = torch.full((x.size(0),), logp.size(0), dtype=torch.long)
@@ -167,7 +180,10 @@ def main():
             meilleur = critere
             torch.save(model.state_dict(), sortie)
 
-    print(f"\n✅ Meilleur modèle enregistré : {sortie}")
+    dernier = sortie.with_name(sortie.stem + "_dernier.pt")
+    torch.save(model.state_dict(), dernier)
+    print(f"\n✅ Meilleur modèle (selon le test) : {sortie}")
+    print(f"✅ Modèle de la dernière époque   : {dernier}")
     (RACINE / "rapport").mkdir(exist_ok=True)
     with open(RACINE / "rapport" / "historique_ocr.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

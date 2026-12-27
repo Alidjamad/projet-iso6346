@@ -84,8 +84,15 @@ def main():
     p.add_argument("--splits", nargs="+", default=["train", "valid"])
     p.add_argument("--crops", default=str(RACINE / "data" / "ocr_crops"))
     p.add_argument("--limite", type=int, default=0, help="ne traiter que N découpes (essai)")
+    p.add_argument("--gpu", action="store_true", help="utiliser la carte graphique (CUDA)")
     args = p.parse_args()
-    lecteur = LecteurOCR(gpu=False)
+    if args.gpu:
+        import torch
+        if torch.cuda.is_available():
+            print("GPU utilisé :", torch.cuda.get_device_name(0))
+        else:
+            print("ATTENTION : --gpu demandé mais aucun GPU CUDA trouvé, on passe sur le processeur")
+    lecteur = LecteurOCR(gpu=args.gpu)
     for split in args.splits:
         traiter(split, Path(args.crops), args.limite, lecteur)
 

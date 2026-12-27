@@ -15,6 +15,7 @@ Test depuis un navigateur (sur le PC ou le téléphone, même réseau) :
 
 import argparse
 import base64
+import io
 import socket
 import sys
 from pathlib import Path
@@ -37,6 +38,13 @@ systeme = None  # chargé au démarrage (voir main)
 infos = {}
 
 
+NOMS_LECTEURS = {
+    "crnn": "notre modèle CRNN",
+    "telle quelle": "EasyOCR",
+    "caracteres remis en ligne": "EasyOCR, caractères remis en ligne",
+}
+
+
 def expliquer(r, lecture):
     """Phrase simple qui dit POURQUOI le numéro est validé ou envoyé à l'agent."""
     if r["statut"] == "AUCUN NUMERO DETECTE":
@@ -44,7 +52,7 @@ def expliquer(r, lecture):
     methode = lecture.get("methode", "")
     numero = r["numero"] or ""
     if r["valide"]:
-        return f"Clé de contrôle correcte (lu par {methode})."
+        return f"Clé de contrôle correcte (lu par {NOMS_LECTEURS.get(methode, methode)})."
     if methode == "conflit entre lectures":
         lus = sorted({formater(e["numero"]) for e in lecture.get("essais", []) if e["valide"]})
         return "Les lecteurs ont trouvé deux numéros différents : " + " / ".join(lus) + "."
@@ -73,7 +81,14 @@ def accueil():
 @app.post("/analyser")
 async def analyser(photo: UploadFile = File(...)):
     contenu = await photo.read()
-    img = cv2.imdecode(np.frombuffer(contenu, np.uint8), cv2.IMREAD_COLOR)
+    # Les photos de téléphone sont souvent enregistrées couchées, avec l'orientation
+    # dans les données EXIF : on remet l'image droite avant l'analyse.
+    try:
+        from PIL import Image, ImageOps
+        pil = ImageOps.exif_transpose(Image.open(io.BytesIO(contenu))).convert("RGB")
+        img = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+    except Exception:
+        img = cv2.imdecode(np.frombuffer(contenu, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         raise HTTPException(400, "Image illisible")
 

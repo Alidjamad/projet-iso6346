@@ -16,3 +16,8 @@ entrainement_ocr/
 entrainement_yolo/
 rapport/resultats/pipeline/
 rapport/resultats/detection_test/erreurs/
+
+# Flutter (application mobile)
+mobile/build/
+mobile/.dart_tool/
+mobile/android/
