@@ -160,6 +160,10 @@ python src/evaluer_systeme.py --crnn --sans-rotation --codes
 
 ## Reproduire le projet
 
+Datasets (Roboflow Universe, format YOLOv8, licence CC BY 4.0) :
+- Container OCR : https://universe.roboflow.com/aditya017/container-ocr-byxl7 → dans data/ocr
+- Container Shipping Number : https://universe.roboflow.com/dany-ardyansyah/container-shipping-number → dans data/ocr_shipping
+
 1. Télécharger les datasets Roboflow (format YOLO) dans `data/`, puis :
    `python src/fusionner_datasets.py data/ocr data/ocr_shipping --sortie data/detection`
 2. Entraîner le détecteur : `python src/entrainer_yolo.py --modele yolo11m.pt`
